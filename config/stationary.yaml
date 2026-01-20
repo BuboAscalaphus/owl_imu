@@ -1,0 +1,7 @@
+imu_stationary_publisher:
+  ros__parameters:
+    buffer_size: 1000
+    stationary_window_size: 100
+    publish_hz: 20.0
+    accel_std_thresh: 0.8
+    gyro_mean_thresh: 0.3
