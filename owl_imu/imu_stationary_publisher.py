@@ -46,7 +46,7 @@ class ImuStationaryPublisher(Node):
 
         # --- IO params
         self.declare_parameter("imu_topic", "/imu/data_raw")
-        self.declare_parameter("stationary_topic", "/imu/is_stationary")
+        self.declare_parameter("stationary_topic", "/imu/is_moving")
         self.declare_parameter("frame_id", "imu")
         self.declare_parameter("imu_qos_depth", 50)
 
@@ -120,13 +120,14 @@ class ImuStationaryPublisher(Node):
         _, accel_std = _mean_std(accel_norms)
         gyro_mean, _ = _mean_std(gyro_norms)
 
-        stationary = (accel_std < self.accel_std_thresh) and (gyro_mean < self.gyro_mean_thresh)
+        is_moving = (accel_std > self.accel_std_thresh) or (gyro_mean > self.gyro_mean_thresh)
+
 
         out = BoolStamped()
         out.header.stamp.sec = last.sec
         out.header.stamp.nanosec = last.nsec
         out.header.frame_id = self.frame_id
-        out.data = bool(stationary)
+        out.data = bool(is_moving)
 
         self.pub.publish(out)
 

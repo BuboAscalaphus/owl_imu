@@ -1,6 +1,6 @@
 /**:
   ros__parameters:
     imu_topic: /imu/data_raw
-    stationary_topic: /imu/is_stationary
+    stationary_topic: /imu/is_moving
     frame_id: imu
     imu_qos_depth: 50

@@ -56,7 +56,7 @@ def generate_launch_description():
                             'i2c_address': addr,
                             'interface_impl': IMPL_PATH,
                             'frequency': 50.0,
-                            'frame_id': 'imu_link'
+                            'frame_id': 'imu_link',
                         }]
                     )
                 )
